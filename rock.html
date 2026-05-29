@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock paper scissor</title>
+  <style>
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(to bottom right,#111,#000,#222);      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100vh;
+      align-items: center;
+      gap: 25px;
+      
+    }
+     .rock1{
+      height: 50px;
+     }
+     .all{
+      width: 120px;
+      height:120px;
+      border-radius: 60px;
+      border: 3px solid white;
+      background-color: transparent;
+      margin-right: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+     }
+     .all:hover{
+      transform: scale(1.1);
+      background: #222;
+      box-shadow: 0 0 10px gold;
+     }
+     #ress{
+      font-size: 25px;
+      font-weight: bold;
+      margin-top: 50px;
+      transition:0.3s;
+      text-shadow:0 0 15px currentColor;
+     }
+     .restarttt{
+       background-color: white;
+       border: none;
+       font-size: 15px;
+       padding: 8px 15px;
+       cursor: pointer;
+     }
+     #id1{
+      font-size:20px;
+      text-align:center;
+    }
+     
+     @keyframes pop{
+
+      0%{
+          transform: scale(0.6);
+          opacity:0;
+      }
+
+      50%{
+          transform: scale(1.15);
+      }
+
+      100%{
+          transform: scale(1);
+          opacity:1;
+      }
+     }
+     body{
+   font-family: Arial, Helvetica, sans-serif;
+   background: linear-gradient(to bottom right,#111,#000,#222);
+   color: white;
+
+   display:flex;
+   flex-direction:column;
+   justify-content:center;
+   align-items:center;
+
+   height:100vh;
+   gap:25px;
+
+   overflow:hidden;
+   position:relative;
+}
+
+.bg1{
+   position:absolute;
+
+   width:350px;
+   height:350px;
+
+   background:purple;
+
+   border-radius:50%;
+
+   filter:blur(120px);
+
+   top:-120px;
+   left:-120px;
+
+   opacity:0.6;
+
+   z-index:-1;
+}
+
+.bg2{
+   position:absolute;
+
+   width:350px;
+   height:350px;
+
+   background:blue;
+
+   border-radius:50%;
+
+   filter:blur(120px);
+
+   bottom:-120px;
+   right:-120px;
+
+   opacity:0.6;
+
+   z-index:-1;
+}
+  </style>
+</head>
+<body>
+  <div class="bg1"></div>
+  <div class="bg2"></div>
+  <p style="font-weight:bold;font-size:30px;">Rock paper scissor</p>
+  <div>
+    <button class="all" onclick="rock()"><img class = "rock1" src = "rock-emoji.png"></button>
+    <button class="all" onclick = "paper()"><img class = "rock1" src = "paper-emoji.png"></button>
+    <button class="all"onclick = "scissors()"><img class = "rock1" src = "scissors-emoji.png"></button>
+  </div>
+  
+  <p id = "ress"></p>
+  <p id ="id1"></p>
+  <button onclick="restart()" class = "restarttt">Restart</button><br>
+
+  <script>
+    
+    function rock(){
+      let v = comp();
+      let result = "";
+      let ex = "";
+      if(v==="Rock"){
+        score.ties++;
+        ex = "rock-emoji.png";
+        result = "tie";
+      }else if(v==="scissor"){
+        score.wins++;
+        ex = "scissors-emoji.png"; 
+        result = "you win";
+      }else{
+        score.loses++;
+        ex = "paper-emoji.png";
+        result =  "you loses";
+      }
+      localStorage.setItem("score",JSON.stringify(score));
+      document.getElementById("ress").innerText = result;
+      document.getElementById("id1").innerHTML =  `You <img src = "rock-emoji.png" class = "rock1"> -<img src = ${ex}  class = "rock1" >Computer<br><br><br><br>
+       Wins : ${score.wins} Tie : ${score.ties} Loses : ${score.loses}`;
+       const resultBox = document.getElementById("id1");
+
+        resultBox.style.animation = "none";
+
+        resultBox.offsetHeight;
+
+        resultBox.style.animation = "pop 0.4s ease";
+    }
+    function paper(){
+      let v = comp();
+      let res = "";
+      let ex = "";
+      if(v==="Rock"){
+        score.wins++;
+        ex = "rock-emoji.png";
+        res= "you win";
+      }else if(v==="scissor"){
+        score.loses++;
+        ex = "scissors-emoji.png";
+        res = "you loose";
+      }else{
+        score.ties++;
+        ex = "paper-emoji.png";
+        res = "tie";
+      }
+      document.getElementById("ress").innerText = res;
+      document.getElementById("id1").innerHTML =  `You  <img src = "paper-emoji.png" class = rock1> - <img src = ${ex} class = "rock1"> Computer<br><br><br><br>
+       Wins : ${score.wins} Tie : ${score.ties} Loses : ${score.loses}`;
+       const resultBox = document.getElementById("id1");
+
+        resultBox.style.animation = "none";
+
+        resultBox.offsetHeight;
+
+        resultBox.style.animation = "pop 0.4s ease";
+      localStorage.setItem("score",JSON.stringify(score));
+    }
+    function scissors(){
+      let v = comp();
+      let r = "";
+      let ex = "";
+      if(v==="Rock"){
+        score.loses++;
+        r= "you loose";
+        ex = "rock-emoji.png";
+
+      }else if(v==="scissor"){
+        score.ties++;
+        ex = "scissors-emoji.png";
+        r= "tie";
+      }else{
+        r= "you wins";
+        ex = "paper-emoji.png";
+        score.wins++;
+      }
+      document.getElementById("ress").innerText = r;
+      document.getElementById("id1").innerHTML =  `You  <img src = "scissors-emoji.png" class = "rock1"> - <img src = ${ex} class = "rock1">Computer<br><br><br><br>
+       Wins : ${score.wins} Tie : ${score.ties} Loses : ${score.loses}`;
+       const resultBox = document.getElementById("id1");
+
+        resultBox.style.animation = "none";
+
+        resultBox.offsetHeight;
+
+        resultBox.style.animation = "pop 0.4s ease";
+      localStorage.setItem("score",JSON.stringify(score));
+
+    }
+    function restart(){
+      document.getElementById("ress").innerHTML="";
+      score.wins=0;
+      score.loses=0;
+      score.ties=0;
+      document.getElementById("id1").innerHTML =  `Wins : ${score.wins} Tie : ${score.ties} Loses : ${score.loses}`;
+    }
+    const score = JSON.parse(localStorage.getItem("score"))||{
+      wins:0,
+      loses:0,
+      ties:0
+    };
+    function comp(){
+       let val = Math.random();
+      if(val<1/3){
+        return "Rock";
+      }
+      else if(val<2/3){
+        return "scissor";
+      }
+      else{
+        return "Paper";
+      }
+    }
+  </script>
+  
+</body>
+</html>
